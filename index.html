@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Pass Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HOME SCREEN -->
+    <section class="screen active" id="homeScreen">
+
+        <div class="home-header">
+            <div class="profile-image">
+                <img src="assets/profile.jpg"
+                     alt="Profile"
+                     onerror="this.style.display='none'; this.parentElement.textContent='SC';">
+            </div>
+
+            <div class="welcome-text">
+                <p>WELCOME BACK,</p>
+                <h1>SHIVANSHU<br>CHOUDHARY</h1>
+            </div>
+        </div>
+
+        <div class="student-details">
+            <p>Roll No: 0187CI241064</p>
+            <p>Email:<br>shivanshuchaudhary36@gmail.com</p>
+        </div>
+
+        <button class="create-home-btn" id="createHome">
+            <span>+</span>
+            Create New Pass
+        </button>
+
+        <div class="recent-section">
+            <h2>Recent Activity</h2>
+            <div id="recentActivity">
+                <div class="empty-activity">
+                    No recent activity found
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- CREATE PASS SCREEN -->
+    <section class="screen" id="createScreen">
+
+        <header class="page-header">
+            <button class="back-button" id="backButton" type="button">←</button>
+            <h1>New Pass</h1>
+        </header>
+
+        <div class="create-content">
+
+            <h2>Request Details</h2>
+
+            <form id="passForm">
+
+                <div class="form-group">
+                    <span class="form-icon">♧</span>
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Destination (e.g. Home,Hospital)"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-icon">▤</span>
+                    <input
+                        type="text"
+                        id="reason"
+                        placeholder="Reason for leaving"
+                        required>
+                </div>
+
+                <div class="date-time-row">
+
+                    <div class="date-box">
+                        <span>▢</span>
+                        <input type="date" id="passDate" required>
+                    </div>
+
+                    <div class="time-box">
+                        <span>◷</span>
+                        <input type="time" id="passTime" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Submit Request
+                </button>
+
+                <p class="time-note">
+                    * Time is automatically set to IST
+                </p>
+
+                <p id="formMessage"></p>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- TRACK PASS SCREEN -->
+    <section class="screen" id="trackScreen">
+
+        <header class="page-header">
+            <h1>Track Pass</h1>
+        </header>
+
+        <div class="track-content">
+
+            <h2>My Pass Requests</h2>
+
+            <div class="approval-heading">
+                <h3>Approval Workflow</h3>
+                <p>TG approval followed by HOD approval</p>
+            </div>
+
+            <div id="passList">
+                <div class="empty-activity">
+                    No pass requests found
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QR CODE MODAL -->
+    <div class="qr-modal" id="qrModal">
+
+        <div class="qr-modal-content">
+
+            <button class="qr-close" id="closeQR" type="button">
+                ×
+            </button>
+
+            <div class="qr-success-icon">✓</div>
+
+            <h2>Pass Approved!</h2>
+
+            <p class="qr-subtitle">
+                Your pass has been approved by HOD.
+            </p>
+
+            <div class="qr-code-box">
+                <div id="qrCode"></div>
+            </div>
+
+            <h3>Pass Details</h3>
+
+            <div id="qrDetails" class="qr-details"></div>
+
+            <p class="qr-note">
+                Show this QR code at the college gate.
+            </p>
+
+            <button class="qr-download" id="downloadQR" type="button">
+                Download QR Code
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <button class="nav-item active"
+                data-screen="homeScreen" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <path d="m3 10 9-8 9 8"/>
+                <path d="M5 9v12h5v-7h4v7h5V9"/>
+            </svg>
+            <span>Home</span>
+        </button>
+
+        <button class="nav-item"
+                data-screen="trackScreen" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <path d="M9 6h12M9 12h12M9 18h12"/>
+                <circle cx="4" cy="6" r="1"/>
+                <circle cx="4" cy="12" r="1"/>
+                <circle cx="4" cy="18" r="1"/>
+            </svg>
+            <span>Track Pass</span>
+        </button>
+
+        <button class="nav-item"
+                data-screen="createScreen" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M15 9a4 4 0 1 0 1 6"/>
+                <path d="m14 12 6-6"/>
+                <path d="m17 6 3 0 0 3"/>
+            </svg>
+            <span>CreatePass</span>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
