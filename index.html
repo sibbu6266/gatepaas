@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#2346bd">
     <title>Student Pass</title>
     <link rel="stylesheet" href="style.css">
@@ -29,6 +29,10 @@
             <label>Roll Number</label>
             <input id="rollNumber" type="text"
                    placeholder="Enter your roll number" required>
+
+            <label>Academic Branch</label>
+            <input id="academicBranch" type="text"
+                   placeholder="Enter your academic branch" required>
 
             <label>Gmail</label>
             <input id="gmail" type="email"
@@ -120,7 +124,7 @@
                     <div class="info-icon">◆</div>
                     <div>
                         <small>ACADEMIC BRANCH</small>
-                        <h3>CYBER</h3>
+                        <h3 id="profileBranch">—</h3>
                     </div>
                 </div>
 
