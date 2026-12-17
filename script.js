@@ -169,6 +169,10 @@ function showPage(pageId) {
     };
 
     $("headerTitle").textContent = titles[pageId] || "Home";
+    $("headerTitle").parentElement.classList.toggle(
+        "home-header",
+        pageId === "homePage"
+    );
 
     $("backButton").classList.toggle(
         "hidden",
