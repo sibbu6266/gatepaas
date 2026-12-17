@@ -151,6 +151,15 @@ button {
     font-size: 25px;
 }
 
+.header.home-header {
+    background: var(--background);
+    border-bottom-color: transparent;
+}
+
+.header.home-header h2 {
+    visibility: hidden;
+}
+
 .back {
     position: absolute;
     left: 18px;
