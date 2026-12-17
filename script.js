@@ -52,9 +52,10 @@ $("registrationForm").addEventListener("submit", function(e) {
 
     const name = $("studentName").value.trim();
     const roll = $("rollNumber").value.trim();
+    const branch = $("academicBranch").value.trim();
     const email = $("gmail").value.trim();
 
-    if (!name || !roll || !email) {
+    if (!name || !roll || !branch || !email) {
         $("registerMessage").textContent =
             "Please enter all details.";
         return;
@@ -70,7 +71,7 @@ $("registrationForm").addEventListener("submit", function(e) {
         name: name.toUpperCase(),
         roll: roll,
         email: email,
-        branch: "CYBER",
+        branch: branch.toUpperCase(),
         photo: ""
     });
 
@@ -91,6 +92,7 @@ function updateProfile() {
     $("profileName").textContent = user.name;
     $("profileRoll").textContent = user.roll;
     $("profileEmail").textContent = user.email;
+    $("profileBranch").textContent = user.branch || "CYBER";
 
     const initial = user.name.charAt(0);
 
